@@ -1,0 +1,11 @@
+{
+  "name": "Oleary Ave Blinds Companion",
+  "short_name": "Blinds Companion",
+  "start_url": ".",
+  "display": "fullscreen",
+  "background_color": "#050914",
+  "theme_color": "#128eff",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

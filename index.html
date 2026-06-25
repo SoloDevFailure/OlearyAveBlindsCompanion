@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#050914">
+    <title>Oleary Ave Blinds Companion</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="timer-card" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <h1>OLEARY AVE <span>BLINDS COMPANION</span></h1>
+            <p>Powered by Oleary Ave Poker Bets</p>
+          </div>
+          <div class="sync-pill" data-sync-pill>
+            <span class="status-dot"></span>
+            <div>
+              <strong data-session-code>Session OLEARY</strong>
+              <small data-sync-status>Local timer ready</small>
+            </div>
+          </div>
+        </header>
+        <div class="level-chip" data-level-chip>LEVEL 1</div>
+        <div class="timer-display">
+          <div class="countdown" data-countdown>20:00</div>
+          <div class="countdown-label" data-countdown-label>UNTIL NEXT LEVEL</div>
+        </div>
+        <div class="blind-strip">
+          <article class="blind-ghost">
+            <span>PREVIOUS</span>
+            <strong data-prev-blinds>- / -</strong>
+          </article>
+          <article class="blind-current">
+            <span>CURRENT BLINDS</span>
+            <strong data-current-blinds>25 / 50</strong>
+          </article>
+          <article class="blind-ghost">
+            <span>NEXT</span>
+            <strong data-next-blinds>50 / 100</strong>
+          </article>
+          <article class="blind-ghost blind-ghost-plus">
+            <span>NEXT+</span>
+            <strong data-next-plus-blinds>75 / 150</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <aside class="panel spotify-panel">
+          <div class="panel-heading purple">
+            <span class="panel-icon">♪</span>
+            <h2>NOW PLAYING</h2>
+            <button class="spotify-action" type="button" data-spotify-connect hidden>Connect</button>
+            <button class="spotify-action" type="button" data-spotify-disconnect hidden>Disconnect</button>
+            <span class="panel-status" data-spotify-status>Demo</span>
+          </div>
+          <div class="track-row">
+            <img data-album-art src="assets/album-demo.svg" alt="">
+            <div class="track-meta">
+              <strong data-track-title>Lateralus</strong>
+              <span data-track-artist>TOOL</span>
+              <small data-track-album>Lateralus</small>
+              <div class="progress">
+                <i data-track-progress style="width: 36%"></i>
+              </div>
+              <div class="time-row">
+                <small data-track-current>03:22</small>
+                <small data-track-duration>09:23</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="panel feed-panel">
+          <div class="panel-heading green">
+            <span class="panel-icon">▣</span>
+            <h2>POKER BETS FEED</h2>
+          </div>
+          <div class="feed-list" data-feed-list></div>
+        </aside>
+      </section>
+
+      <nav class="controls" aria-label="Tournament controls">
+        <button class="control-button" type="button" data-open-settings>⚙ <span>Settings</span></button>
+        <button class="control-button small" type="button" data-prev-level title="Previous level">‹</button>
+        <button class="control-button primary" type="button" data-toggle-timer>Ⅱ <span>Pause Tournament</span></button>
+        <button class="control-button small" type="button" data-next-level title="Next level">›</button>
+        <button class="control-button" type="button" data-style-button>☷ <span>Tournament Style</span></button>
+      </nav>
+    </main>
+
+    <div class="winner-toast" data-winner-toast hidden></div>
+
+    <dialog class="settings-dialog" data-settings-dialog>
+      <form method="dialog" class="settings-form" data-settings-form>
+        <header>
+          <div>
+            <h2>Tournament Settings</h2>
+            <p>Saved on this device. Poker Bets data is read-only.</p>
+          </div>
+          <button type="button" data-close-settings>×</button>
+        </header>
+
+        <section class="settings-grid">
+          <label>Tournament title<input name="title" autocomplete="off"></label>
+          <label>Session code<input name="sessionCode" autocomplete="off"></label>
+          <label>Level duration (minutes)<input name="levelDurationMinutes" type="number" min="1" step="1"></label>
+          <label>Warning at seconds<input name="warningSeconds" type="number" min="10" step="5"></label>
+          <label>Supabase URL<input name="supabaseUrl" type="url" placeholder="https://...supabase.co"></label>
+          <label>Supabase anon key<input name="supabaseAnonKey" autocomplete="off"></label>
+          <label>Spotify client ID<input name="spotifyClientId" autocomplete="off"></label>
+          <label>Spotify redirect URI<input name="spotifyRedirectUri" type="url" placeholder="Leave blank to use this page URL"></label>
+        </section>
+
+        <section class="toggle-grid">
+          <label><input name="speechEnabled" type="checkbox"> Speech</label>
+          <label><input name="soundEnabled" type="checkbox"> Sound</label>
+          <label><input name="spotifyEnabled" type="checkbox"> Spotify</label>
+          <label><input name="supabaseEnabled" type="checkbox"> Supabase feed</label>
+        </section>
+
+        <label class="levels-editor">
+          Blind levels
+          <textarea name="levels" spellcheck="false"></textarea>
+        </label>
+
+        <footer>
+          <button class="danger-button" type="button" data-reset-tournament>Reset Tournament</button>
+          <button class="control-button" type="button" data-restore-defaults>Restore Defaults</button>
+          <button class="control-button primary" value="save">Save Settings</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
